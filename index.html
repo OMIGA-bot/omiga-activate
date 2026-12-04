@@ -1,836 +1,271 @@
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>OMIGA PRO - Portail d'Activation Officiel</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --gold-1: #FFE58F;
-      --gold-2: #E6B800;
-      --gold-3: #B38600;
-      --gold-glow: rgba(230, 184, 0, 0.45);
-      --bg-dark: #050A14;
-      --card-bg: rgba(10, 18, 34, 0.82);
-      --glass-border: rgba(255, 215, 0, 0.22);
-      --glass-sheen: rgba(255, 255, 255, 0.08);
-      --text-main: #FFFFFF;
-      --text-sub: #A8B5C8;
-      --danger: #FF4D4F;
-      --success: #52C41A;
-      --stalker: #13C2C2;
-      --m3u: #1890FF;
-      --xc: #722ED1;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body {
-      min-height: 100vh;
-      background: radial-gradient(circle at 50% 15%, #0B1933 0%, #050A14 65%, #02050A 100%);
-      font-family: 'Montserrat', sans-serif;
-      color: var(--text-main);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 24px 14px 60px;
-      position: relative;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: '';
-      position: fixed;
-      top: -15%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 700px;
-      height: 450px;
-      background: radial-gradient(ellipse, rgba(230, 184, 0, 0.12) 0%, transparent 70%);
-      z-index: 0;
-      pointer-events: none;
-    }
-    .wrapper {
-      width: 100%;
-      max-width: 580px;
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .header-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 24px;
-      text-align: center;
-    }
-    .app-logo {
-      width: 90px;
-      height: 90px;
-      object-fit: contain;
-      filter: drop-shadow(0 0 20px var(--gold-glow));
-      margin-bottom: 12px;
-      animation: gentleFloat 4s ease-in-out infinite alternate;
-    }
-    @keyframes gentleFloat {
-      0% { transform: translateY(0px); }
-      100% { transform: translateY(-5px); }
-    }
-    .app-title {
-      font-family: 'Cinzel', serif;
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      background: linear-gradient(135deg, #FFF1B8 0%, #FFD700 50%, #B8860B 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
-    }
-    .app-subtitle {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-sub);
-      margin-top: 4px;
-      letter-spacing: 1px;
-    }
-    .glass-card {
-      width: 100%;
-      background: var(--card-bg);
-      border: 1px solid var(--glass-border);
-      border-radius: 20px;
-      padding: 24px 20px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 var(--glass-sheen);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      margin-bottom: 18px;
-    }
-    .field-group {
-      margin-bottom: 18px;
-      width: 100%;
-    }
-    .field-label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--gold-1);
-      margin-bottom: 8px;
-      letter-spacing: 0.5px;
-    }
-    .input-field {
-      width: 100%;
-      height: 48px;
-      background: rgba(4, 8, 16, 0.7);
-      border: 1.5px solid rgba(255, 215, 0, 0.25);
-      border-radius: 12px;
-      color: #FFF;
-      font-size: 14.5px;
-      font-family: inherit;
-      padding: 0 14px;
-      outline: none;
-      transition: all 0.25s ease;
-    }
-    .input-field:focus {
-      border-color: var(--gold-2);
-      box-shadow: 0 0 15px var(--gold-glow);
-      background: rgba(6, 12, 24, 0.9);
-    }
-    .btn-row {
-      display: flex;
-      gap: 12px;
-      width: 100%;
-      margin-top: 6px;
-    }
-    .btn {
-      flex: 1;
-      height: 48px;
-      border: none;
-      border-radius: 12px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: all 0.25s ease;
-    }
-    .btn-gold {
-      background: linear-gradient(135deg, #FFE082 0%, #FFB300 50%, #C67D00 100%);
-      color: #040812;
-      box-shadow: 0 6px 20px rgba(255, 179, 0, 0.35);
-    }
-    .btn-gold:active { transform: scale(0.97); }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.08);
-      color: #DDD;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-    .btn-secondary:active { transform: scale(0.97); }
-
-    /* Action Buttons row in Manage */
-    .action-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      width: 100%;
-      margin-bottom: 22px;
-    }
-    .act-btn {
-      padding: 12px 6px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 215, 0, 0.25);
-      background: rgba(12, 22, 40, 0.7);
-      color: #FFF;
-      font-weight: 700;
-      font-size: 12.5px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.25s;
-    }
-    .act-btn:hover, .act-btn:active {
-      border-color: var(--gold-2);
-      background: rgba(22, 38, 70, 0.85);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px var(--gold-glow);
-    }
-    .act-btn .badge-icon { font-size: 18px; }
-
-    /* Playlist Cards */
-    .section-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--gold-1);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      letter-spacing: 0.5px;
-    }
-    .pl-card {
-      background: rgba(14, 25, 48, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-      transition: all 0.25s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .pl-card:hover {
-      border-color: rgba(255, 215, 0, 0.4);
-      background: rgba(18, 32, 60, 0.8);
-    }
-    .pl-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .pl-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: #FFF;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      letter-spacing: 0.5px;
-    }
-    .badge-xc { background: var(--xc); color: #FFF; }
-    .badge-m3u { background: var(--m3u); color: #FFF; }
-    .badge-stalker { background: var(--stalker); color: #02050A; }
-    .pl-meta {
-      font-size: 12px;
-      color: var(--text-sub);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .pl-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 4px;
-    }
-    .btn-action-edit {
-      flex: 1;
-      height: 36px;
-      background: rgba(255, 215, 0, 0.12);
-      border: 1px solid rgba(255, 215, 0, 0.35);
-      color: var(--gold-1);
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 12px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .btn-action-del {
-      width: 44px;
-      height: 36px;
-      background: rgba(255, 77, 79, 0.12);
-      border: 1px solid rgba(255, 77, 79, 0.35);
-      color: #FFA39E;
-      border-radius: 8px;
-      font-size: 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Modal Styling */
-    .modal-overlay {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(2, 5, 10, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      z-index: 999;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-box {
-      width: 100%;
-      max-width: 460px;
-      background: #0B172E;
-      border: 1.5px solid var(--gold-2);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 25px var(--gold-glow);
-      animation: popIn 0.25s ease-out;
-    }
-    @keyframes popIn {
-      from { transform: scale(0.92); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-    .modal-title {
-      font-size: 16.5px;
-      font-weight: 700;
-      color: var(--gold-1);
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .pin-input {
-      text-align: center;
-      letter-spacing: 12px;
-      font-size: 24px;
-      font-weight: 800;
-    }
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      background: #0E2244;
-      border: 1px solid var(--gold-2);
-      color: #FFF;
-      padding: 12px 22px;
-      border-radius: 30px;
-      font-size: 13.5px;
-      font-weight: 600;
-      z-index: 1000;
-      display: none;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>OMIGA PRO — Activation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#E6B800;--goldL:#FFE27A;--goldGlow:rgba(230,184,0,.35);--text:#FFF;--dim:#8BA0BD;--glassBorder:rgba(255,215,0,.15)}
+html,body{background:#050A18;color:#FFF;font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:hidden}
+body{background:radial-gradient(ellipse 800px 600px at 50% -10%,rgba(230,184,0,.15) 0%,transparent 60%),radial-gradient(ellipse 600px 400px at 90% 100%,rgba(60,100,200,.10) 0%,transparent 70%),linear-gradient(180deg,#050A18 0%,#02060F 100%);padding:24px 16px 80px;display:flex;flex-direction:column;align-items:center}
+.wrap{width:100%;max-width:560px}
+.brand{display:flex;flex-direction:column;align-items:center;margin-bottom:28px;text-align:center}
+.logoBox{width:88px;height:88px;border-radius:22px;background:linear-gradient(145deg,#0F1E3D,#060C1A);border:1.5px solid rgba(255,215,0,.3);box-shadow:0 8px 32px rgba(230,184,0,.25),inset 0 1px 0 rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;margin-bottom:14px;overflow:hidden}
+.logoBox img{width:76px;height:76px;object-fit:contain}
+.brand h1{font-family:'Cinzel',serif;font-size:28px;font-weight:900;letter-spacing:3px;background:linear-gradient(135deg,#FFF8DC 0%,#E6B800 50%,#B8860B 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px}
+.brand p{font-size:11.5px;font-weight:500;letter-spacing:3px;color:var(--dim);text-transform:uppercase}
+.card{background:linear-gradient(180deg,rgba(15,30,61,.75) 0%,rgba(8,16,34,.85) 100%);border:1px solid var(--glassBorder);border-radius:20px;padding:26px 22px;box-shadow:0 20px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(20px);margin-bottom:16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:11px;font-weight:600;letter-spacing:1.5px;color:var(--goldL);text-transform:uppercase;margin-bottom:8px}
+.field input{width:100%;height:50px;background:rgba(2,6,14,.75);border:1.5px solid rgba(255,255,255,.08);border-radius:12px;color:#FFF;font-family:inherit;font-size:15px;padding:0 16px;outline:none;transition:all .2s;letter-spacing:1px}
+.field input::placeholder{color:rgba(139,160,189,.5);letter-spacing:.5px}
+.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(230,184,0,.12);background:rgba(2,6,14,.9)}
+.btnRow{display:flex;gap:10px;margin-top:20px}
+.btn{flex:1;height:50px;border:none;border-radius:12px;font-family:inherit;font-size:14.5px;font-weight:700;letter-spacing:.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,#FFE27A 0%,#E6B800 50%,#B38600 100%);color:#02060F;box-shadow:0 8px 24px rgba(230,184,0,.35)}
+.btn-ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--dim)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);color:#FFF}
+.deviceBar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:linear-gradient(90deg,rgba(230,184,0,.1),transparent);border-radius:14px;border:1px solid rgba(230,184,0,.2);margin-bottom:20px}
+.deviceBar .lbl{font-size:10px;letter-spacing:1.5px;color:var(--goldL);font-weight:600;text-transform:uppercase}
+.deviceBar .mac{font-size:14px;font-weight:700;color:#FFF;letter-spacing:1px;margin-top:2px;font-family:'Courier New',monospace}
+.btnLogout{height:32px;padding:0 14px;font-size:11.5px;border-radius:8px;border:1px solid rgba(255,77,87,.4);background:rgba(255,77,87,.1);color:#FF8B95;cursor:pointer;font-weight:600}
+.actionsGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.actionCard{padding:16px 8px;background:linear-gradient(180deg,rgba(15,30,61,.8),rgba(8,16,34,.9));border:1.5px solid rgba(255,215,0,.2);border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;transition:all .25s;color:#FFF;font-family:inherit}
+.actionCard:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 12px 28px rgba(230,184,0,.25)}
+.actionCard .ic{font-size:22px}
+.actionCard .tx{font-size:12.5px;font-weight:700}
+.sectionTitle{font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--goldL);letter-spacing:2px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;text-transform:uppercase}
+.sectionTitle .count{font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:1px;padding:3px 10px;background:rgba(230,184,0,.12);border-radius:20px;border:1px solid rgba(230,184,0,.3)}
+.plCard{background:linear-gradient(135deg,rgba(20,35,65,.6),rgba(10,20,40,.8));border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px;margin-bottom:10px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.plCard::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(230,184,0,.5),transparent)}
+.plCard:hover{border-color:rgba(230,184,0,.3)}
+.plTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.plName{font-size:15px;font-weight:700;color:#FFF;display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.plName span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.typeTag{font-size:10px;font-weight:800;letter-spacing:1px;padding:3px 8px;border-radius:6px;text-transform:uppercase}
+.type-xc{background:linear-gradient(135deg,#722ED1,#531DAB);color:#FFF}
+.type-m3u{background:linear-gradient(135deg,#1890FF,#096DD9);color:#FFF}
+.type-stalker{background:linear-gradient(135deg,#13C2C2,#08979C);color:#FFF}
+.plStatus{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--dim)}
+.plStatus .dot{width:6px;height:6px;border-radius:50%;background:#52C41A;box-shadow:0 0 6px #52C41A}
+.plBtns{display:flex;gap:8px}
+.btnEdit{flex:1;height:38px;background:rgba(230,184,0,.12);border:1px solid rgba(230,184,0,.35);color:var(--goldL);border-radius:9px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.btnEdit:hover{background:rgba(230,184,0,.2)}
+.btnDel{width:46px;height:38px;background:rgba(255,77,87,.1);border:1px solid rgba(255,77,87,.3);color:#FF8B95;border-radius:9px;font-size:15px;cursor:pointer}
+.emptyState{text-align:center;padding:40px 20px;color:var(--dim);font-size:13px}
+.emptyState .ic{font-size:40px;margin-bottom:12px;opacity:.5}
+.modalO{position:fixed;inset:0;background:rgba(2,4,10,.88);backdrop-filter:blur(10px);z-index:999;display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.modalO.active{display:flex}
+.modalC{width:100%;max-width:460px;background:linear-gradient(180deg,#0F1E3D 0%,#08101E 100%);border:1.5px solid rgba(230,184,0,.4);border-radius:20px;padding:24px;box-shadow:0 30px 60px rgba(0,0,0,.8);animation:modalIn .25s cubic-bezier(.34,1.56,.64,1);max-height:90vh;overflow-y:auto}
+@keyframes modalIn{from{transform:scale(.9) translateY(20px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.modalT{font-family:'Cinzel',serif;font-size:17px;font-weight:700;color:var(--goldL);letter-spacing:1.5px;margin-bottom:20px;text-align:center}
+.pinInp{text-align:center;letter-spacing:16px;font-size:28px!important;font-weight:800;padding-left:20px!important}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(120%);background:linear-gradient(135deg,#0F1E3D,#08101E);border:1.5px solid rgba(230,184,0,.5);color:#FFF;padding:12px 24px;border-radius:30px;font-size:13.5px;font-weight:600;box-shadow:0 12px 40px rgba(0,0,0,.7);z-index:10000;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.hidden{display:none!important}
+</style>
 </head>
 <body>
+<div class="wrap">
+<div class="brand">
+<div class="logoBox"><img src="custom_logo.png" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext x=%2250%22 y=%2270%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22%23E6B800%22%3EO%3C/text%3E%3C/svg%3E'"></div>
+<h1>OMIGA PRO</h1>
+<p>Portail d'Activation</p>
+</div>
+<div id="viewLogin" class="card">
+<div class="field"><label>Adresse MAC</label><input id="inputMac" placeholder="00:1A:79:XX:XX:XX" autocomplete="off" autocapitalize="characters"></div>
+<div class="field"><label>Device Key</label><input id="inputKey" placeholder="Clé à 6 chiffres" autocomplete="off" inputmode="numeric"></div>
+<div class="btnRow"><button class="btn btn-primary" onclick="doLogin()">Connexion</button><button class="btn btn-ghost" onclick="doCancel()">Annuler</button></div>
+</div>
+<div id="viewManage" class="hidden">
+<div class="deviceBar"><div><div class="lbl">Appareil connecté</div><div class="mac" id="dispMac">—</div></div><button class="btnLogout" onclick="doLogout()">Déconnexion</button></div>
+<div class="actionsGrid">
+<button class="actionCard" onclick="openAdd('xc')"><div class="ic">⚡</div><div class="tx">+ XC</div></button>
+<button class="actionCard" onclick="openAdd('m3u')"><div class="ic">📁</div><div class="tx">+ M3U</div></button>
+<button class="actionCard" onclick="openAdd('stalker')"><div class="ic">📟</div><div class="tx">+ Stalker</div></button>
+</div>
+<div class="card">
+<div class="sectionTitle"><span>Mes listes</span><span class="count" id="plCount">0</span></div>
+<div id="plBox"></div>
+</div>
+</div>
+</div>
+<div id="modalEdit" class="modalO">
+<div class="modalC">
+<div class="modalT" id="mTitle">Ajouter</div>
+<input type="hidden" id="eId"><input type="hidden" id="eType">
+<div class="field"><label>Nom</label><input id="fName" placeholder="Ex: VIP"></div>
+<div id="gXc">
+<div class="field"><label>Serveur</label><input id="fXcH" placeholder="http://host:8080"></div>
+<div class="field"><label>Utilisateur</label><input id="fXcU"></div>
+<div class="field"><label>Mot de passe</label><input type="password" id="fXcP"></div>
+</div>
+<div id="gM3u" class="hidden"><div class="field"><label>Lien M3U</label><input id="fM3u"></div></div>
+<div id="gStk" class="hidden">
+<div class="field"><label>Portail</label><input id="fStkU"></div>
+<div class="field"><label>MAC Stalker</label><input id="fStkM"></div>
+</div>
+<div class="field"><label>Code PIN (4 chiffres - optionnel)</label><input type="password" id="fPin" maxlength="4" inputmode="numeric"></div>
+<div class="btnRow"><button class="btn btn-primary" onclick="doSubmit()">Enregistrer</button><button class="btn btn-ghost" onclick="closeM('modalEdit')">Annuler</button></div>
+</div>
+</div>
+<div id="modalPin" class="modalO">
+<div class="modalC" style="max-width:360px">
+<div class="modalT">🔒 Protection PIN</div>
+<p style="text-align:center;color:var(--dim);font-size:13px;margin-bottom:20px">Playlist protégée. Entrez le code PIN.</p>
+<div class="field"><input type="password" id="pinE" class="pinInp" maxlength="4" inputmode="numeric" placeholder="••••"></div>
+<div class="btnRow"><button class="btn btn-primary" onclick="doVerifyPin()">Valider</button><button class="btn btn-ghost" onclick="closeM('modalPin')">Annuler</button></div>
+</div>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+let S={mac:'',key:'',pls:[],pending:null,busy:false};
+function toast(m,ms){ms=ms||3000;var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show')},ms)}
+function openM(id){document.getElementById(id).classList.add('active')}
+function closeM(id){document.getElementById(id).classList.remove('active')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function cleanMac(m){return (m||'').replace(/:/g,'').toLowerCase().trim()}
+async function sha(str){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));return new Uint8Array(b)}
+function hex(bs){return Array.from(bs).map(function(b){return b.toString(16).padStart(2,'0')}).join('')}
+async function getTopic(){var h=hex(await sha('OMIGA_TOPIC:'+cleanMac(S.mac)+':'+S.key));return 'omiga_v4_'+h.substring(0,24)}
+async function getEnc(){return await sha('OMIGA_ENC:'+cleanMac(S.mac)+':'+S.key)}
+async function encrypt(o){var k=await getEnc();var d=new TextEncoder().encode(JSON.stringify(o));var out=new Uint8Array(d.length);for(var i=0;i<d.length;i++)out[i]=d[i]^k[i%k.length];var bin='';for(var i=0;i<out.length;i++)bin+=String.fromCharCode(out[i]);return btoa(bin)}
+async function decrypt(b64){var k=await getEnc();var bs=Uint8Array.from(atob(b64),function(c){return c.charCodeAt(0)});var out=new Uint8Array(bs.length);for(var i=0;i<bs.length;i++)out[i]=bs[i]^k[i%k.length];return JSON.parse(new TextDecoder().decode(out))}
+function stKey(){return 'omiga_pls_'+cleanMac(S.mac)}
+function loadLocal(){try{var r=localStorage.getItem(stKey());if(r)S.pls=JSON.parse(r)||[]}catch(e){S.pls=[]}}
+function saveLocal(){try{localStorage.setItem(stKey(),JSON.stringify(S.pls))}catch(e){}}
 
-  <div class="wrapper">
-    <!-- Header -->
-    <div class="header-box">
-      <img src="custom_logo.png" alt="OMIGA PRO" class="app-logo">
-      <h1 class="app-title">OMIGA PRO</h1>
-      <p class="app-subtitle">PORTAIL D'ACTIVATION OFFICIEL</p>
-    </div>
-
-    <!-- 1. LOGIN VIEW -->
-    <div id="loginView" class="glass-card">
-      <div class="field-group">
-        <label class="field-label">ADRESSE MAC</label>
-        <input type="text" id="macInput" class="input-field" placeholder="ex: 00:1A:79:XX:XX:XX" autocomplete="off" autocorrect="off" autocapitalize="off">
-      </div>
-      <div class="field-group">
-        <label class="field-label">DEVICE KEY</label>
-        <input type="text" id="keyInput" class="input-field" placeholder="ex: 123456" autocomplete="off">
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-gold" onclick="handleLogin()">
-          <span>Connexion</span>
-        </button>
-        <button class="btn btn-secondary" onclick="clearLogin()">
-          <span>Annuler</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- 2. MANAGE VIEW -->
-    <div id="manageView" style="display: none; width: 100%;">
-      <!-- Device Info Bar -->
-      <div class="glass-card" style="padding: 16px 20px; display: flex; justify-content: space-between; align-items: center;">
-        <div>
-          <div style="font-size: 11px; color: var(--gold-1); font-weight: 600;">APPAREIL CONNECTÉ</div>
-          <div id="dispMac" style="font-size: 14.5px; font-weight: 700; color: #FFF; letter-spacing: 0.5px;"></div>
-        </div>
-        <button class="btn btn-secondary" onclick="handleLogout()" style="flex: none; height: 34px; padding: 0 14px; font-size: 12px; border-radius: 8px;">
-          Déconnexion
-        </button>
-      </div>
-
-      <!-- Activation Buttons -->
-      <div class="action-grid">
-        <button class="act-btn" onclick="openAddModal('xc')">
-          <span class="badge-icon">⚡</span>
-          <span>Ajouter XC</span>
-        </button>
-        <button class="act-btn" onclick="openAddModal('m3u')">
-          <span class="badge-icon">📁</span>
-          <span>Ajouter M3U</span>
-        </button>
-        <button class="act-btn" onclick="openAddModal('stalker')">
-          <span class="badge-icon">📟</span>
-          <span>Stalker Portal</span>
-        </button>
-      </div>
-
-      <!-- Playlists Section -->
-      <div class="glass-card">
-        <div class="section-title">
-          <span>Mes Listes de lecture</span>
-          <span id="plCount" style="font-size: 12px; color: var(--gold-2); font-weight: 700;">0 active(s)</span>
-        </div>
-        <div id="playlistsContainer">
-          <!-- Playlists dynamically rendered here with details securely masked -->
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: ADD / EDIT PLAYLIST -->
-  <div id="playlistModal" class="modal-overlay">
-    <div class="modal-box">
-      <div id="modalTitle" class="modal-title">Ajouter une Playlist</div>
-      
-      <input type="hidden" id="editPlId">
-      <input type="hidden" id="modalType">
-
-      <div class="field-group">
-        <label class="field-label">Nom de la playlist</label>
-        <input type="text" id="plName" class="input-field" placeholder="ex: Mon Abonnement VIP">
-      </div>
-
-      <!-- XC Fields -->
-      <div id="xcFields">
-        <div class="field-group">
-          <label class="field-label">Serveur / URL (Host)</label>
-          <input type="text" id="xcHost" class="input-field" placeholder="http://serveur.com:8080">
-        </div>
-        <div class="field-group">
-          <label class="field-label">Nom d'utilisateur</label>
-          <input type="text" id="xcUser" class="input-field" placeholder="Identifiant">
-        </div>
-        <div class="field-group">
-          <label class="field-label">Mot de passe</label>
-          <input type="password" id="xcPass" class="input-field" placeholder="••••••••">
-        </div>
-      </div>
-
-      <!-- M3U Fields -->
-      <div id="m3uFields" style="display: none;">
-        <div class="field-group">
-          <label class="field-label">Lien M3U</label>
-          <input type="text" id="m3uUrl" class="input-field" placeholder="http://.../get.php?username=...">
-        </div>
-      </div>
-
-      <!-- Stalker Fields -->
-      <div id="stalkerFields" style="display: none;">
-        <div class="field-group">
-          <label class="field-label">Portail URL</label>
-          <input type="text" id="stkUrl" class="input-field" placeholder="http://serveur.com:8080/c/">
-        </div>
-        <div class="field-group">
-          <label class="field-label">Adresse MAC Stalker</label>
-          <input type="text" id="stkMac" class="input-field" placeholder="00:1A:79:XX:XX:XX">
-        </div>
-      </div>
-
-      <!-- PIN Code Protection Fields -->
-      <div class="field-group">
-        <label class="field-label">Code PIN de protection (4 chiffres - optionnel)</label>
-        <input type="password" id="plPin" class="input-field" maxlength="4" placeholder="Code secret pour verrouiller">
-      </div>
-
-      <div class="btn-row">
-        <button class="btn btn-gold" onclick="submitPlaylist()">Enregistrer & Activer</button>
-        <button class="btn btn-secondary" onclick="closeModal('playlistModal')">Annuler</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: PIN VERIFICATION (FOR VIEW/EDIT/DELETE) -->
-  <div id="pinModal" class="modal-overlay">
-    <div class="modal-box" style="max-width: 380px; text-align: center;">
-      <div class="modal-title" style="justify-content: center;">🔒 Protection par Code PIN</div>
-      <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 18px;">
-        Cette playlist est sécurisée. Veuillez entrer le code PIN pour continuer.
-      </p>
-      <div class="field-group">
-        <input type="password" id="verifyPinInput" class="input-field pin-input" maxlength="4" placeholder="••••" autofocus>
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-gold" onclick="confirmPinAction()">Valider</button>
-        <button class="btn btn-secondary" onclick="closeModal('pinModal')">Annuler</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast" class="toast"></div>
-
-  <script>
-    // Cloud KV endpoint for instant cross-device synchronization
-    const SYNC_BASE = "https://kvdb.io/4y9Rk5vE3p9qX3p9qX3p9q/"; // Global sync bucket
-
-    let currentMac = "";
-    let currentKey = "";
-    let playlists = [];
-    let pendingAction = null; // { type: 'edit'|'delete', id: '...' }
-
-    // Helpers
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.innerText = msg;
-      t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 3500);
-    }
-    function closeModal(id) {
-      document.getElementById(id).style.display = "none";
-    }
-
-    // Auto-fill from URL params
-    window.addEventListener("DOMContentLoaded", () => {
-      const params = new URLSearchParams(window.location.search);
-      const m = params.get("mac");
-      const k = params.get("key");
-      if (m) document.getElementById("macInput").value = m.trim();
-      if (k) document.getElementById("keyInput").value = k.trim();
-      if (m && k) handleLogin();
-    });
-
-    // Login & Cross-Device Cloud Sync
-    async function handleLogin() {
-      const mac = document.getElementById("macInput").value.trim().toLowerCase();
-      const key = document.getElementById("keyInput").value.trim();
-      if (!mac || !key) {
-        alert("Veuillez saisir votre Adresse MAC et votre Device Key.");
-        return;
-      }
-      currentMac = mac;
-      currentKey = key;
-
-      document.getElementById("dispMac").innerText = mac.toUpperCase();
-      document.getElementById("loginView").style.display = "none";
-      document.getElementById("manageView").style.display = "block";
-
-      // 1. Load from local cache first for instant display
-      const cached = localStorage.getItem("omiga_pls_" + mac.replace(/:/g, ""));
-      if (cached) {
-        try { playlists = JSON.parse(cached); } catch(e) {}
-        renderPlaylists();
-      }
-
-      // 2. Fetch latest data from cloud KV store (Cross-Device Sync)
-      try {
-        const cleanMac = mac.replace(/:/g, "").toLowerCase();
-        const res = await fetch(SYNC_BASE + cleanMac);
-        if (res.ok) {
-          const cloudPls = await res.json();
-          if (Array.isArray(cloudPls)) {
-            playlists = cloudPls;
-            localStorage.setItem("omiga_pls_" + cleanMac, JSON.stringify(playlists));
-            renderPlaylists();
-          }
+async function syncCloud(){
+  if(S.busy)return;S.busy=true;
+  try{
+    var t=await getTopic();
+    var r=await fetch('https://ntfy.sh/'+t+'/json?poll=1&since=all',{cache:'no-store'});
+    if(!r.ok)return;
+    var txt=await r.text();
+    var lines=txt.trim().split('\n').filter(function(l){return l.trim()});
+    var map={};
+    for(var i=0;i<lines.length;i++){
+      try{
+        var ev=JSON.parse(lines[i]);
+        if(ev.event!=='message')continue;
+        var title=ev.title||'',msg=ev.message||'';
+        if(title==='OMIGA Delete'){delete map[msg.trim()]}
+        else if(title==='OMIGA Activation'){
+          try{var pl=await decrypt(msg);if(pl&&pl.id)map[pl.id]=pl}catch(e){}
         }
-      } catch(e) {
-        console.log("Cloud sync ready or fallback to local");
-      }
+      }catch(e){}
     }
-
-    function clearLogin() {
-      document.getElementById("macInput").value = "";
-      document.getElementById("keyInput").value = "";
+    var cloud=Object.values(map);
+    if(cloud.length>0||S.pls.length===0){
+      S.pls=cloud;saveLocal();renderPls();
     }
+  }catch(e){console.warn(e)}finally{S.busy=false}
+}
 
-    function handleLogout() {
-      currentMac = "";
-      currentKey = "";
-      document.getElementById("manageView").style.display = "none";
-      document.getElementById("loginView").style.display = "block";
-    }
+async function publishAct(pl){
+  var t=await getTopic(),enc=await encrypt(pl);
+  await fetch('https://ntfy.sh/'+t,{method:'POST',body:enc,headers:{'Title':'OMIGA Activation'}}).catch(function(e){console.warn(e)});
+}
+async function publishDel(id){
+  var t=await getTopic();
+  await fetch('https://ntfy.sh/'+t,{method:'POST',body:id,headers:{'Title':'OMIGA Delete'}}).catch(function(e){console.warn(e)});
+}
 
-    // Render Playlists: Credentials completely hidden/masked!
-    function renderPlaylists() {
-      const container = document.getElementById("playlistsContainer");
-      document.getElementById("plCount").innerText = `${playlists.length} active(s)`;
-      if (playlists.length === 0) {
-        container.innerHTML = `
-          <div style="text-align: center; padding: 24px 10px; color: var(--text-sub); font-size: 13px;">
-            Aucune playlist active. Cliquez sur un des boutons ci-dessus pour activer votre contenu.
-          </div>`;
-        return;
-      }
+async function doLogin(){
+  var m=document.getElementById('inputMac').value.trim();
+  var k=document.getElementById('inputKey').value.trim();
+  if(!m||!k){toast('Remplissez les deux champs');return}
+  if(k.length<4){toast('Device Key trop court');return}
+  S.mac=m;S.key=k;
+  document.getElementById('dispMac').textContent=m.toUpperCase();
+  document.getElementById('viewLogin').classList.add('hidden');
+  document.getElementById('viewManage').classList.remove('hidden');
+  loadLocal();renderPls();
+  toast('Synchronisation...',1500);
+  await syncCloud();
+  toast('✅ Synchronisé');
+}
+function doCancel(){document.getElementById('inputMac').value='';document.getElementById('inputKey').value=''}
+function doLogout(){S.mac='';S.key='';S.pls=[];document.getElementById('viewManage').classList.add('hidden');document.getElementById('viewLogin').classList.remove('hidden')}
 
-      container.innerHTML = playlists.map(pl => {
-        const typeBadge = pl.type === 'xc' ? '<span class="badge badge-xc">Xtream</span>' :
-                          pl.type === 'm3u' ? '<span class="badge badge-m3u">M3U Link</span>' :
-                          '<span class="badge badge-stalker">Stalker</span>';
-        
-        const pinBadge = (pl.pin && pl.pin.length > 0) ? '🔒 Protégé par PIN' : '🔓 Non verrouillé';
+function renderPls(){
+  var b=document.getElementById('plBox');
+  document.getElementById('plCount').textContent=S.pls.length;
+  if(S.pls.length===0){b.innerHTML='<div class="emptyState"><div class="ic">📺</div><div>Aucune playlist active</div><div style="font-size:11.5px;margin-top:6px;opacity:.7">Cliquez sur un bouton ci-dessus</div></div>';return}
+  b.innerHTML=S.pls.map(function(p){
+    var lbl=p.type==='xc'?'Xtream':(p.type==='m3u'?'M3U':'Stalker');
+    var hasPin=p.pin&&String(p.pin).length>0;
+    var status=hasPin?'🔒 Protégée':'● Active';
+    return '<div class="plCard"><div class="plTop"><div class="plName"><span>'+esc(p.name)+'</span><span class="typeTag type-'+p.type+'">'+lbl+'</span></div></div><div class="plStatus"><span class="dot"></span><span>'+status+'</span></div><div class="plBtns"><button class="btnEdit" onclick="reqEdit(\''+esc(p.id)+'\')">✎ Modifier</button><button class="btnDel" onclick="reqDel(\''+esc(p.id)+'\')">🗑</button></div></div>';
+  }).join('');
+}
 
-        return `
-          <div class="pl-card">
-            <div class="pl-header">
-              <div class="pl-name">
-                <span>📺 ${escapeHtml(pl.name)}</span>
-                ${typeBadge}
-              </div>
-              <span style="font-size: 11px; color: ${pl.pin ? 'var(--gold-1)' : 'var(--text-sub)'}; font-weight: 600;">
-                ${pinBadge}
-              </span>
-            </div>
-            
-            <!-- Protected / Masked Details: Credentials are NEVER displayed in plain text -->
-            <div class="pl-meta">
-              <span>● Statut: Connecté • Contenu sécurisé</span>
-            </div>
+function openAdd(type,ed){
+  document.getElementById('eId').value=ed?ed.id:'';
+  document.getElementById('eType').value=type;
+  document.getElementById('mTitle').textContent=ed?'Modifier':'Ajouter';
+  document.getElementById('fName').value=ed?ed.name||'':'';
+  document.getElementById('fPin').value=ed?ed.pin||'':'';
+  document.getElementById('fXcH').value=(ed&&ed.type==='xc')?ed.url||'':'';
+  document.getElementById('fXcU').value=(ed&&ed.type==='xc')?ed.user||'':'';
+  document.getElementById('fXcP').value=(ed&&ed.type==='xc')?ed.pass||'':'';
+  document.getElementById('fM3u').value=(ed&&ed.type==='m3u')?ed.url||'':'';
+  document.getElementById('fStkU').value=(ed&&ed.type==='stalker')?ed.url||'':'';
+  document.getElementById('fStkM').value=(ed&&ed.type==='stalker')?ed.smac||'':'';
+  document.getElementById('gXc').classList.toggle('hidden',type!=='xc');
+  document.getElementById('gM3u').classList.toggle('hidden',type!=='m3u');
+  document.getElementById('gStk').classList.toggle('hidden',type!=='stalker');
+  openM('modalEdit');
+}
 
-            <div class="pl-actions">
-              <button class="btn-action-edit" onclick="requestEdit('${pl.id}')">
-                ✏️ Modifier
-              </button>
-              <button class="btn-action-del" onclick="requestDelete('${pl.id}')" title="Supprimer">
-                🗑️
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
+async function doSubmit(){
+  var id=document.getElementById('eId').value;
+  var type=document.getElementById('eType').value;
+  var name=document.getElementById('fName').value.trim()||'OMIGA';
+  var pin=document.getElementById('fPin').value.trim();
+  var it={id:id||('pl_'+Date.now()+'_'+Math.random().toString(36).substr(2,6)),type:type,name:name,pin:pin,url:'',user:'',pass:'',smac:''};
+  if(type==='xc'){it.url=document.getElementById('fXcH').value.trim();it.user=document.getElementById('fXcU').value.trim();it.pass=document.getElementById('fXcP').value.trim();if(!it.url||!it.user||!it.pass){toast('Remplissez les champs XC');return}}
+  else if(type==='m3u'){it.url=document.getElementById('fM3u').value.trim();if(!it.url){toast('Lien M3U requis');return}}
+  else{it.url=document.getElementById('fStkU').value.trim();it.smac=document.getElementById('fStkM').value.trim();if(!it.url||!it.smac){toast('Portail + MAC requis');return}}
+  if(id){var i=S.pls.findIndex(function(p){return p.id===id});if(i>=0)S.pls[i]=it;else S.pls.push(it)}else S.pls.push(it);
+  saveLocal();closeM('modalEdit');renderPls();
+  toast('⏳ Envoi au téléviseur...',2000);
+  await publishAct(it);
+  await syncCloud();
+  toast('✅ Activée');
+}
 
-    function escapeHtml(s) {
-      return (s || '').replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
+function reqEdit(id){var p=S.pls.find(function(x){return x.id===id});if(!p)return;if(p.pin&&String(p.pin).length>0){S.pending={t:'e',id:id};document.getElementById('pinE').value='';openM('modalPin');setTimeout(function(){document.getElementById('pinE').focus()},300)}else openAdd(p.type,p)}
+function reqDel(id){var p=S.pls.find(function(x){return x.id===id});if(!p)return;if(p.pin&&String(p.pin).length>0){S.pending={t:'d',id:id};document.getElementById('pinE').value='';openM('modalPin');setTimeout(function(){document.getElementById('pinE').focus()},300)}else confirmDel(p)}
+async function confirmDel(p){
+  if(!confirm('Supprimer « '+p.name+' » ?'))return;
+  S.pls=S.pls.filter(function(x){return x.id!==p.id});
+  saveLocal();renderPls();
+  await publishDel(p.id);
+  await syncCloud();
+  toast('🗑 Supprimée');
+}
+async function doVerifyPin(){
+  if(!S.pending)return;
+  var e=document.getElementById('pinE').value.trim();
+  var p=S.pls.find(function(x){return x.id===S.pending.id});
+  if(!p){closeM('modalPin');S.pending=null;return}
+  if(e!==String(p.pin)){toast('❌ PIN incorrect');document.getElementById('pinE').value='';return}
+  var a=S.pending;S.pending=null;closeM('modalPin');
+  if(a.t==='e')openAdd(p.type,p);
+  else await confirmDel(p);
+}
 
-    // Modal Opening
-    function openAddModal(type) {
-      document.getElementById("editPlId").value = "";
-      document.getElementById("modalType").value = type;
-      document.getElementById("modalTitle").innerText = type === 'xc' ? "Ajouter Playlist Xtream Codes" :
-                                                         type === 'm3u' ? "Ajouter Playlist M3U" : "Ajouter Stalker Portal";
-      document.getElementById("plName").value = "";
-      document.getElementById("xcHost").value = "";
-      document.getElementById("xcUser").value = "";
-      document.getElementById("xcPass").value = "";
-      document.getElementById("m3uUrl").value = "";
-      document.getElementById("stkUrl").value = "";
-      document.getElementById("stkMac").value = "";
-      document.getElementById("plPin").value = "";
-
-      document.getElementById("xcFields").style.display = type === 'xc' ? 'block' : 'none';
-      document.getElementById("m3uFields").style.display = type === 'm3u' ? 'block' : 'none';
-      document.getElementById("stalkerFields").style.display = type === 'stalker' ? 'block' : 'none';
-
-      document.getElementById("playlistModal").style.display = "flex";
-    }
-
-    // PIN Protection Verification for Edit / Delete
-    function requestEdit(id) {
-      const pl = playlists.find(p => p.id === id);
-      if (!pl) return;
-      if (pl.pin && pl.pin.length > 0) {
-        pendingAction = { type: 'edit', id: id };
-        document.getElementById("verifyPinInput").value = "";
-        document.getElementById("pinModal").style.display = "flex";
-      } else {
-        executeEdit(pl);
-      }
-    }
-
-    function requestDelete(id) {
-      const pl = playlists.find(p => p.id === id);
-      if (!pl) return;
-      if (pl.pin && pl.pin.length > 0) {
-        pendingAction = { type: 'delete', id: id };
-        document.getElementById("verifyPinInput").value = "";
-        document.getElementById("pinModal").style.display = "flex";
-      } else {
-        if (confirm(`Voulez-vous vraiment supprimer "${pl.name}" ?`)) {
-          executeDelete(id);
-        }
-      }
-    }
-
-    function confirmPinAction() {
-      const entered = document.getElementById("verifyPinInput").value.trim();
-      if (!pendingAction) return;
-      const pl = playlists.find(p => p.id === pendingAction.id);
-      if (!pl) return;
-
-      if (entered !== pl.pin) {
-        alert("❌ Code PIN incorrect! Action non autorisée.");
-        return;
-      }
-      closeModal('pinModal');
-      if (pendingAction.type === 'edit') {
-        executeEdit(pl);
-      } else if (pendingAction.type === 'delete') {
-        if (confirm(`Code PIN validé. Supprimer "${pl.name}" définitivement ?`)) {
-          executeDelete(pl.id);
-        }
-      }
-      pendingAction = null;
-    }
-
-    function executeEdit(pl) {
-      openAddModal(pl.type);
-      document.getElementById("editPlId").value = pl.id;
-      document.getElementById("modalTitle").innerText = "Modifier la Playlist";
-      document.getElementById("plName").value = pl.name || "";
-      document.getElementById("plPin").value = pl.pin || "";
-
-      if (pl.type === 'xc') {
-        document.getElementById("xcHost").value = pl.url || "";
-        document.getElementById("xcUser").value = pl.user || "";
-        document.getElementById("xcPass").value = pl.pass || "";
-      } else if (pl.type === 'm3u') {
-        document.getElementById("m3uUrl").value = pl.url || "";
-      } else if (pl.type === 'stalker') {
-        document.getElementById("stkUrl").value = pl.url || "";
-        document.getElementById("stkMac").value = pl.smac || "";
-      }
-    }
-
-    async function executeDelete(id) {
-      playlists = playlists.filter(p => p.id !== id);
-      await persistAndSyncPlaylists();
-      showToast("🗑️ Playlist supprimée avec succès");
-      renderPlaylists();
-    }
-
-    // Submit / Save Playlist
-    async function submitPlaylist() {
-      const editId = document.getElementById("editPlId").value;
-      const type = document.getElementById("modalType").value;
-      const name = document.getElementById("plName").value.trim() || "OMIGA VIP";
-      const pin = document.getElementById("plPin").value.trim();
-
-      let url = "", user = "", pass = "", smac = "";
-      if (type === 'xc') {
-        url = document.getElementById("xcHost").value.trim();
-        user = document.getElementById("xcUser").value.trim();
-        pass = document.getElementById("xcPass").value.trim();
-        if (!url || !user || !pass) { alert("Veuillez remplir l'URL, l'utilisateur et le mot de passe."); return; }
-      } else if (type === 'm3u') {
-        url = document.getElementById("m3uUrl").value.trim();
-        if (!url) { alert("Veuillez renseigner le lien M3U."); return; }
-      } else if (type === 'stalker') {
-        url = document.getElementById("stkUrl").value.trim();
-        smac = document.getElementById("stkMac").value.trim();
-        if (!url || !smac) { alert("Veuillez renseigner le portail et l'adresse MAC Stalker."); return; }
-      }
-
-      const item = {
-        id: editId || ("pl_" + Date.now()),
-        type: type,
-        name: name,
-        url: url,
-        user: user,
-        pass: pass,
-        smac: smac,
-        pin: pin
-      };
-
-      if (editId) {
-        const idx = playlists.findIndex(p => p.id === editId);
-        if (idx !== -1) playlists[idx] = item;
-      } else {
-        playlists.push(item);
-      }
-
-      closeModal('playlistModal');
-      await persistAndSyncPlaylists();
-      await pushToTvCloud(item);
-      renderPlaylists();
-      showToast("✅ Playlist enregistrée et envoyée au téléviseur !");
-    }
-
-    // Persist to Local + Cloud Sync (Cross-Device)
-    async function persistAndSyncPlaylists() {
-      const cleanMac = currentMac.replace(/:/g, "").toLowerCase();
-      localStorage.setItem("omiga_pls_" + cleanMac, JSON.stringify(playlists));
-      try {
-        await fetch(SYNC_BASE + cleanMac, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(playlists)
-        });
-      } catch(e) {
-        console.error("Cloud KV sync error:", e);
-      }
-    }
-
-    // Push Encrypted Payload to TV via ntfy.sh
-    async function pushToTvCloud(payloadObj) {
-      const cleanMac = currentMac.replace(/:/g, "").toLowerCase();
-      const topicSource = "OMIGA_TOPIC:" + cleanMac + ":" + currentKey;
-      const encSource = "OMIGA_ENC:" + cleanMac + ":" + currentKey;
-
-      const topicHash = await sha256Hex(topicSource);
-      const topic = "omiga_v4_" + topicHash.substring(0, 24);
-
-      const encKeyBytes = await sha256Bytes(encSource);
-      const plainBytes = new TextEncoder().encode(JSON.stringify(payloadObj));
-      const encryptedBytes = new Uint8Array(plainBytes.length);
-      for (let i = 0; i < plainBytes.length; i++) {
-        encryptedBytes[i] = plainBytes[i] ^ encKeyBytes[i % encKeyBytes.length];
-      }
-      let binaryStr = "";
-      for (let i = 0; i < encryptedBytes.length; i++) {
-        binaryStr += String.fromCharCode(encryptedBytes[i]);
-      }
-      const b64 = btoa(binaryStr);
-
-      fetch("https://ntfy.sh/" + topic, {
-        method: "POST",
-        body: b64,
-        headers: { "Title": "OMIGA Activation" }
-      }).catch(e => console.error("Cloud dispatch err", e));
-    }
-
-    async function sha256Hex(str) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-    }
-    async function sha256Bytes(str) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-      return new Uint8Array(buf);
-    }
-  </script>
+window.addEventListener('DOMContentLoaded',function(){
+  var ps=new URLSearchParams(location.search);
+  var m=ps.get('mac'),k=ps.get('key');
+  if(m)document.getElementById('inputMac').value=m;
+  if(k)document.getElementById('inputKey').value=k;
+  if(m&&k)doLogin();
+});
+</script>
 </body>
 </html>

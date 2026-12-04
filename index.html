@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMIGA PRO PLAYER - البوابة السحابية</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F3E5AB;
+            --gold-dark: #996515;
+            --bg-dark: #0a0a0c;
+            --bg-card: rgba(25, 25, 30, 0.6);
+            --border-glass: rgba(212, 175, 55, 0.3);
+            --text-main: #FFFFFF;
+            --text-muted: #A0A0A0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at 50% 0%, #1a1a2e 0%, #0a0a0c 70%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-attachment: fixed;
+        }
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            padding: 30px;
+            width: 100%;
+            max-width: 900px;
+            margin-bottom: 20px;
+        }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { font-size: 2rem; font-weight: 900; color: var(--gold); text-shadow: 0 0 15px rgba(212, 175, 55, 0.4); margin-bottom: 5px; }
+        .header p { color: var(--text-muted); font-size: 0.9rem; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: var(--gold-light); font-size: 0.9rem; font-weight: 600; }
+        .form-control {
+            width: 100%; padding: 12px 15px; background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px;
+            color: #fff; font-size: 1rem; transition: all 0.3s ease;
+        }
+        .form-control:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold));
+            color: #000; font-weight: 700; font-size: 1.1rem; padding: 15px;
+            border: none; border-radius: 12px; width: 100%; cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        .btn-gold:active { transform: scale(0.98); }
+        .device-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        .device-item { background: rgba(0, 0, 0, 0.3); padding: 15px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.05); }
+        .device-item .label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
+        .device-item .value { font-size: 1.1rem; font-weight: 700; color: var(--gold-light); word-break: break-all; }
+        .actions-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+        .btn-action {
+            flex: 1; min-width: 120px; padding: 12px; background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--gold); color: var(--gold); border-radius: 12px;
+            cursor: pointer; font-weight: 700; transition: all 0.3s;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn-action:hover { background: var(--gold); color: #000; }
+        .playlists-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .playlists-table th { text-align: right; padding: 12px; color: var(--text-muted); border-bottom: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.9rem; }
+        .playlists-table td { padding: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        .badge { padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; }
+        .badge-stalker { background: rgba(0, 150, 255, 0.2); color: #00aaff; border: 1px solid #00aaff; }
+        .badge-xtream { background: rgba(212, 175, 55, 0.2); color: var(--gold); border: 1px solid var(--gold); }
+        .badge-m3u { background: rgba(255, 50, 50, 0.2); color: #ff3232; border: 1px solid #ff3232; }
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px);
+            display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px;
+        }
+        .modal-content {
+            background: var(--bg-dark); border: 1px solid var(--gold); border-radius: 20px;
+            padding: 25px; width: 100%; max-width: 500px; position: relative;
+            max-height: 90vh; overflow-y: auto;
+        }
+        .modal-close { position: absolute; top: 15px; left: 15px; background: none; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer; }
+        .modal-title { color: var(--gold); font-size: 1.3rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .checkbox-group { display: flex; align-items: center; gap: 10px; margin: 15px 0; }
+        .pin-inputs { display: none; gap: 10px; margin-bottom: 15px; }
+        .pin-inputs input { text-align: center; font-size: 1.2rem; letter-spacing: 5px; }
+        .hidden { display: none !important; }
+        @media (max-width: 600px) { .device-grid { grid-template-columns: 1fr; } .glass-card { padding: 20px; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>OMIGA PRO PLAYER</h1>
+        <p>بوابة التفعيل السحابية العالمية</p>
+    </div>
+
+    <div id="loginView" class="glass-card">
+        <div class="form-group">
+            <label>📧 عنوان MAC الخاص بالجهاز</label>
+            <input type="text" id="loginMac" class="form-control" placeholder="00:1A:79:3A:69:0C">
+        </div>
+        <div class="form-group">
+            <label>🔑 مفتاح الجهاز (Device Key)</label>
+            <input type="text" id="loginKey" class="form-control" placeholder="389245">
+        </div>
+        <button class="btn-gold" onclick="handleLogin()">تسجيل الدخول</button>
+    </div>
+
+    <div id="manageView" class="glass-card hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 style="color: var(--gold);">📱 معلومات الجهاز</h2>
+            <button class="btn-action" style="flex: none; padding: 5px 15px; font-size: 0.8rem;" onclick="handleLogout()">خروج</button>
+        </div>
+        <div class="device-grid">
+            <div class="device-item"><div class="label">عنوان MAC</div><div class="value" id="infoMac">-</div></div>
+            <div class="device-item"><div class="label">المفتاح</div><div class="value" id="infoKey">-</div></div>
+            <div class="device-item"><div class="label">تاريخ الانتهاء</div><div class="value" id="infoExp">-</div></div>
+            <div class="device-item"><div class="label">نوع الجهاز</div><div class="value" id="infoType">-</div></div>
+            <div class="device-item"><div class="label">الحالة</div><div class="value" style="color: #ffaa00;" id="infoStatus">-</div></div>
+        </div>
+        <div class="actions-row">
+            <button class="btn-action" onclick="openModal('m3uModal')">📺 Ajouter M3U</button>
+            <button class="btn-action" onclick="openModal('xcModal')">🔗 Ajouter XC</button>
+            <button class="btn-action" onclick="openModal('stalkerModal')">🗄️ Ajouter Stalker</button>
+        </div>
+        <h3 style="color: var(--gold-light); margin-bottom: 10px;">📋 قوائم التشغيل المضافة</h3>
+        <div style="overflow-x: auto;">
+            <table class="playlists-table">
+                <thead><tr><th>الاسم</th><th>النوع</th><th>الرابط / MAC</th><th>إجراءات</th></tr></thead>
+                <tbody id="playlistsBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="m3uModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('m3uModal')">✖</button>
+            <div class="modal-title">📺 Ajouter Playlist M3U</div>
+            <div class="form-group"><label>اسم القائمة</label><input type="text" id="m3uName" class="form-control" placeholder="My IPTV playlist"></div>
+            <div class="form-group"><label>رابط القائمة (M3U URL)</label><input type="text" id="m3uUrl" class="form-control" placeholder="http://..."></div>
+            <div class="checkbox-group"><input type="checkbox" id="m3uProtect" onchange="togglePin('m3uPinGroup')"><label for="m3uProtect" style="margin-bottom:0;">حماية هذه القائمة بكود PIN</label></div>
+            <div id="m3uPinGroup" class="pin-inputs"><input type="number" id="m3uPin1" class="form-control" placeholder="PIN 4 أرقام"><input type="number" id="m3uPin2" class="form-control" placeholder="تأكيد PIN"></div>
+            <button class="btn-gold" onclick="savePlaylist('m3u')">حفظ القائمة</button>
+        </div>
+    </div>
+
+    <div id="xcModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('xcModal')">✖</button>
+            <div class="modal-title">🔗 Ajouter Xtream Codes</div>
+            <div class="form-group"><label>اسم القائمة</label><input type="text" id="xcName" class="form-control" placeholder="My XC playlist"></div>
+            <div class="form-group"><label>السيرفر (Host)</label><input type="text" id="xcServer" class="form-control" placeholder="http://server.tv:8080"></div>
+            <div class="form-group"><label>اسم المستخدم</label><input type="text" id="xcUser" class="form-control" placeholder="username"></div>
+            <div class="form-group"><label>كلمة المرور</label><input type="password" id="xcPass" class="form-control" placeholder="password"></div>
+            <div class="checkbox-group"><input type="checkbox" id="xcProtect" onchange="togglePin('xcPinGroup')"><label for="xcProtect" style="margin-bottom:0;">حماية هذه القائمة بكود PIN</label></div>
+            <div id="xcPinGroup" class="pin-inputs"><input type="number" id="xcPin1" class="form-control" placeholder="PIN 4 أرقام"><input type="number" id="xcPin2" class="form-control" placeholder="تأكيد PIN"></div>
+            <button class="btn-gold" onclick="savePlaylist('xc')">حفظ القائمة</button>
+        </div>
+    </div>
+
+    <div id="stalkerModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('stalkerModal')">✖</button>
+            <div class="modal-title">🗄️ Ajouter Stalker Portal</div>
+            <div class="form-group"><label>اسم القائمة</label><input type="text" id="stalkerName" class="form-control" placeholder="My Stalker playlist"></div>
+            <div class="form-group"><label>رابط البورتال (Portal URL)</label><input type="text" id="stalkerUrl" class="form-control" placeholder="http://server.tv/c/"></div>
+            <div class="form-group"><label>عنوان MAC للجهاز</label><input type="text" id="stalkerMac" class="form-control" placeholder="00:1A:79:AB:CD:EF"></div>
+            <div class="checkbox-group"><input type="checkbox" id="stalkerProtect" onchange="togglePin('stalkerPinGroup')"><label for="stalkerProtect" style="margin-bottom:0;">حماية هذه القائمة بكود PIN</label></div>
+            <div id="stalkerPinGroup" class="pin-inputs"><input type="number" id="stalkerPin1" class="form-control" placeholder="PIN 4 أرقام"><input type="number" id="stalkerPin2" class="form-control" placeholder="تأكيد PIN"></div>
+            <button class="btn-gold" onclick="savePlaylist('stalker')">حفظ القائمة</button>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let playlists = JSON.parse(localStorage.getItem('omiga_playlists')) || [];
+        const savedUser = localStorage.getItem('omiga_user');
+        if (savedUser) { currentUser = JSON.parse(savedUser); showManageView(); }
+
+        function handleLogin() {
+            const mac = document.getElementById('loginMac').value.trim();
+            const key = document.getElementById('loginKey').value.trim();
+            if (!mac || !key) { alert('يرجى إدخال البيانات'); return; }
+            currentUser = { mac: mac, key: key, exp: 'في انتظار', type: 'Mobile', status: 'في انتظار' };
+            localStorage.setItem('omiga_user', JSON.stringify(currentUser));
+            showManageView();
+        }
+        function handleLogout() {
+            localStorage.removeItem('omiga_user'); currentUser = null;
+            document.getElementById('loginView').classList.remove('hidden');
+            document.getElementById('manageView').classList.add('hidden');
+        }
+        function showManageView() {
+            document.getElementById('loginView').classList.add('hidden');
+            document.getElementById('manageView').classList.remove('hidden');
+            document.getElementById('infoMac').innerText = currentUser.mac;
+            document.getElementById('infoKey').innerText = currentUser.key;
+            document.getElementById('infoExp').innerText = currentUser.exp;
+            document.getElementById('infoType').innerText = currentUser.type;
+            document.getElementById('infoStatus').innerText = currentUser.status;
+            renderPlaylists();
+        }
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+        function togglePin(groupId) {
+            const group = document.getElementById(groupId);
+            group.style.display = group.style.display === 'flex' ? 'none' : 'flex';
+        }
+        function savePlaylist(type) {
+            let playlist = { id: Date.now(), type: type };
+            if (type === 'm3u') {
+                playlist.name = document.getElementById('m3uName').value || 'M3U List';
+                playlist.url = document.getElementById('m3uUrl').value;
+                playlist.protected = document.getElementById('m3uProtect').checked;
+            } else if (type === 'xc') {
+                playlist.name = document.getElementById('xcName').value || 'XC List';
+                playlist.url = document.getElementById('xcServer').value;
+                playlist.user = document.getElementById('xcUser').value;
+                playlist.pass = document.getElementById('xcPass').value;
+                playlist.protected = document.getElementById('xcProtect').checked;
+            } else if (type === 'stalker') {
+                playlist.name = document.getElementById('stalkerName').value || 'Stalker List';
+                playlist.url = document.getElementById('stalkerUrl').value;
+                playlist.mac = document.getElementById('stalkerMac').value;
+                playlist.protected = document.getElementById('stalkerProtect').checked;
+            }
+            playlists.push(playlist);
+            localStorage.setItem('omiga_playlists', JSON.stringify(playlists));
+            closeModal(type + 'Modal'); renderPlaylists();
+            alert('تم حفظ القائمة بنجاح!');
+        }
+        function deletePlaylist(id) {
+            if (confirm('هل أنت متأكد من حذف هذه القائمة؟')) {
+                playlists = playlists.filter(p => p.id !== id);
+                localStorage.setItem('omiga_playlists', JSON.stringify(playlists));
+                renderPlaylists();
+            }
+        }
+        function renderPlaylists() {
+            const tbody = document.getElementById('playlistsBody');
+            tbody.innerHTML = '';
+            if (playlists.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color: #666;">لا توجد قوائم مضافة حالياً</td></tr>';
+                return;
+            }
+            playlists.forEach(p => {
+                let typeBadge = p.type === 'stalker' ? '<span class="badge badge-stalker">Stalker</span>' : (p.type === 'xc' ? '<span class="badge badge-xtream">Xtream</span>' : '<span class="badge badge-m3u">M3U</span>');
+                let info = p.url || '';
+                if (p.mac) info += '<br><small style="color:#888;">MAC: ' + p.mac + '</small>';
+                tbody.innerHTML += '<tr><td>' + p.name + (p.protected ? ' 🔒' : '') + '</td><td>' + typeBadge + '</td><td style="font-size:0.85rem; word-break:break-all;">' + info + '</td><td><button class="btn-action" style="padding:5px 10px; border-color:#ff4d4d; color:#ff4d4d;" onclick="deletePlaylist(' + p.id + ')">🗑️</button></td></tr>';
+            });
+        }
+    </script>
+</body>
+</html>
